@@ -34,3 +34,4 @@ build/
 
 # Environment Variables
 application-dev.properties
+src/main/resources/application.properties
