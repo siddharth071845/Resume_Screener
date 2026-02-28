@@ -1,0 +1,124 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.example:Resume_Screener >---------------------
+[INFO] Building Resume_Screener 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ Resume_Screener ---
+[INFO] Deleting C:\Users\krish\OneDrive\Desktop\Resume_Screener\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ Resume_Screener ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ Resume_Screener ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[4,38] package com.fasterxml.jackson.databind does not exist
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[27,19] cannot find symbol
+  symbol:   class ObjectMapper
+  location: class com.example.resume_screener.service.AiScoringService
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[35,11] cannot find symbol
+  symbol:   method setTitle(java.lang.String)
+  location: variable jd of type com.example.resume_screener.model.JobDescription
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[36,11] cannot find symbol
+  symbol:   method setDescriptionText(java.lang.String)
+  location: variable jd of type com.example.resume_screener.model.JobDescription
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[49,69] cannot find symbol
+  symbol:   method getDescriptionText()
+  location: variable jd of type com.example.resume_screener.model.JobDescription
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[53,18] cannot find symbol
+  symbol:   method setName(java.lang.String)
+  location: variable candidate of type com.example.resume_screener.model.Candidate
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[54,18] cannot find symbol
+  symbol:   method setEmail(java.lang.String)
+  location: variable candidate of type com.example.resume_screener.model.Candidate
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[55,18] cannot find symbol
+  symbol:   method setResumeText(java.lang.String)
+  location: variable candidate of type com.example.resume_screener.model.Candidate
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[56,41] cannot find symbol
+  symbol:   method getScore()
+  location: variable scoreDto of type com.example.resume_screener.dto.CandidateScoreDto
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[57,43] cannot find symbol
+  symbol:   method getGaps()
+  location: variable scoreDto of type com.example.resume_screener.dto.CandidateScoreDto
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[58,18] cannot find symbol
+  symbol:   method setJobDescription(com.example.resume_screener.model.JobDescription)
+  location: variable candidate of type com.example.resume_screener.model.Candidate
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/PdfParserService.java:[14,46] cannot find symbol
+  symbol:   method load(java.io.InputStream)
+  location: class org.apache.pdfbox.pdmodel.PDDocument
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[27,51] cannot find symbol
+  symbol:   class ObjectMapper
+  location: class com.example.resume_screener.service.AiScoringService
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[51,21] cannot find symbol
+  symbol:   method setScore(double)
+  location: variable fallback of type com.example.resume_screener.dto.CandidateScoreDto
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[52,21] cannot find symbol
+  symbol:   method setGaps(java.lang.String)
+  location: variable fallback of type com.example.resume_screener.dto.CandidateScoreDto
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[73,43] package com.fasterxml.jackson.databind does not exist
+[INFO] 16 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.844 s
+[INFO] Finished at: 2026-02-28T09:18:30+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project Resume_Screener: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[4,38] package com.fasterxml.jackson.databind does not exist
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[27,19] cannot find symbol
+[ERROR]   symbol:   class ObjectMapper
+[ERROR]   location: class com.example.resume_screener.service.AiScoringService
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[35,11] cannot find symbol
+[ERROR]   symbol:   method setTitle(java.lang.String)
+[ERROR]   location: variable jd of type com.example.resume_screener.model.JobDescription
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[36,11] cannot find symbol
+[ERROR]   symbol:   method setDescriptionText(java.lang.String)
+[ERROR]   location: variable jd of type com.example.resume_screener.model.JobDescription
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[49,69] cannot find symbol
+[ERROR]   symbol:   method getDescriptionText()
+[ERROR]   location: variable jd of type com.example.resume_screener.model.JobDescription
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[53,18] cannot find symbol
+[ERROR]   symbol:   method setName(java.lang.String)
+[ERROR]   location: variable candidate of type com.example.resume_screener.model.Candidate
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[54,18] cannot find symbol
+[ERROR]   symbol:   method setEmail(java.lang.String)
+[ERROR]   location: variable candidate of type com.example.resume_screener.model.Candidate
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[55,18] cannot find symbol
+[ERROR]   symbol:   method setResumeText(java.lang.String)
+[ERROR]   location: variable candidate of type com.example.resume_screener.model.Candidate
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[56,41] cannot find symbol
+[ERROR]   symbol:   method getScore()
+[ERROR]   location: variable scoreDto of type com.example.resume_screener.dto.CandidateScoreDto
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[57,43] cannot find symbol
+[ERROR]   symbol:   method getGaps()
+[ERROR]   location: variable scoreDto of type com.example.resume_screener.dto.CandidateScoreDto
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/ResumeScreenerService.java:[58,18] cannot find symbol
+[ERROR]   symbol:   method setJobDescription(com.example.resume_screener.model.JobDescription)
+[ERROR]   location: variable candidate of type com.example.resume_screener.model.Candidate
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/PdfParserService.java:[14,46] cannot find symbol
+[ERROR]   symbol:   method load(java.io.InputStream)
+[ERROR]   location: class org.apache.pdfbox.pdmodel.PDDocument
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[27,51] cannot find symbol
+[ERROR]   symbol:   class ObjectMapper
+[ERROR]   location: class com.example.resume_screener.service.AiScoringService
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[51,21] cannot find symbol
+[ERROR]   symbol:   method setScore(double)
+[ERROR]   location: variable fallback of type com.example.resume_screener.dto.CandidateScoreDto
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[52,21] cannot find symbol
+[ERROR]   symbol:   method setGaps(java.lang.String)
+[ERROR]   location: variable fallback of type com.example.resume_screener.dto.CandidateScoreDto
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/service/AiScoringService.java:[73,43] package com.fasterxml.jackson.databind does not exist
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

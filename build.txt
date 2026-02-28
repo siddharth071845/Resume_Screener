@@ -1,0 +1,120 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.example:Resume_Screener >---------------------
+[INFO] Building Resume_Screener 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ Resume_Screener ---
+[INFO] Deleting C:\Users\krish\OneDrive\Desktop\Resume_Screener\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ Resume_Screener ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ Resume_Screener ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 27 source files with javac [debug parameters release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[45,54] cannot find symbol
+  symbol:   method getUsername()
+  location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[50,37] cannot find symbol
+  symbol:   method getUsername()
+  location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[51,60] cannot find symbol
+  symbol:   method getPassword()
+  location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[54,53] cannot find symbol
+  symbol:   method getRole()
+  location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[55,17] cannot find symbol
+  symbol:   method setRole(com.example.resume_screener.model.Role)
+  location: variable user of type com.example.resume_screener.model.User
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[70,72] cannot find symbol
+  symbol:   method getUsername()
+  location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[70,99] cannot find symbol
+  symbol:   method getPassword()
+  location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[75,90] cannot find symbol
+  symbol:   method getUsername()
+  location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[78,62] cannot find symbol
+  symbol:   method getUsername()
+  location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[79,27] cannot find symbol
+  symbol:   method getRole()
+  location: variable user of type com.example.resume_screener.model.User
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[83,60] cannot find symbol
+  symbol:   method getUsername()
+  location: variable user of type com.example.resume_screener.model.User
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/security/CustomUserDetailsService.java:[28,79] cannot find symbol
+  symbol:   method getRole()
+  location: variable user of type com.example.resume_screener.model.User
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/security/CustomUserDetailsService.java:[31,21] cannot find symbol
+  symbol:   method getUsername()
+  location: variable user of type com.example.resume_screener.model.User
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/security/CustomUserDetailsService.java:[32,21] cannot find symbol
+  symbol:   method getPassword()
+  location: variable user of type com.example.resume_screener.model.User
+[INFO] 14 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.557 s
+[INFO] Finished at: 2026-02-28T15:56:21+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project Resume_Screener: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[45,54] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[50,37] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[51,60] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[54,53] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[55,17] cannot find symbol
+[ERROR]   symbol:   method setRole(com.example.resume_screener.model.Role)
+[ERROR]   location: variable user of type com.example.resume_screener.model.User
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[70,72] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[70,99] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[75,90] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[78,62] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable authRequest of type com.example.resume_screener.dto.AuthRequest
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[79,27] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable user of type com.example.resume_screener.model.User
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/controller/AuthController.java:[83,60] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable user of type com.example.resume_screener.model.User
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/security/CustomUserDetailsService.java:[28,79] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable user of type com.example.resume_screener.model.User
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/security/CustomUserDetailsService.java:[31,21] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable user of type com.example.resume_screener.model.User
+[ERROR] /C:/Users/krish/OneDrive/Desktop/Resume_Screener/src/main/java/com/example/resume_screener/security/CustomUserDetailsService.java:[32,21] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable user of type com.example.resume_screener.model.User
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

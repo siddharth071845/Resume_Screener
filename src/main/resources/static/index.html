@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Resume Screener</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-container card">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <h1>AI Screener</h1>
+            </div>
+            <p class="subtitle" style="font-size: 0.9rem; margin-bottom: 1.5rem;">Sign in to access the portal</p>
+
+            <div class="tabs-container" style="margin-bottom: 1.5rem; width: 100%; display: flex;">
+                <button class="tab-btn active" id="tab-login" style="flex: 1;">Login</button>
+                <button class="tab-btn" id="tab-register" style="flex: 1;">Register</button>
+            </div>
+
+            <!-- Auth Form -->
+            <div class="form-group">
+                <label for="auth-username">Username</label>
+                <input type="text" id="auth-username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" placeholder="Enter password" class="auth-input">
+            </div>
+
+            <!-- Role Selection (Only shown on Register) -->
+            <div class="form-group hidden" id="register-role-group">
+                <label for="auth-role">I am a...</label>
+                <select id="auth-role" class="auth-select">
+                    <option value="RECRUITER">Recruiter</option>
+                    <option value="SEEKER">Job Seeker</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" id="btn-auth-submit">Login</button>
+            <div id="auth-status" class="status-msg hidden" style="margin-top: 1rem;"></div>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="main-app">
+        <header class="header" style="position: relative;">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <h1>AI Screener</h1>
+            </div>
+            <p class="subtitle">Intelligent resume ranking powered by Gemini API</p>
+
+            <div class="tabs-container">
+                <button class="tab-btn active" id="tab-recruiter">Recruiter Portal</button>
+                <button class="tab-btn" id="tab-seeker">Job Seeker Portal</button>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-logout"
+                style="position: absolute; top: 0; right: 0;">Logout</button>
+        </header>
+
+        <main class="main-content" id="recruiter-view">
+            <!-- Step 1: Job Description -->
+            <section class="card" id="job-section">
+                <h2>1. Setup Job Description</h2>
+                <div class="form-group">
+                    <label for="job-title">Job Title</label>
+                    <input type="text" id="job-title" placeholder="e.g. Senior Java Developer">
+                </div>
+                <div class="form-group">
+                    <label for="job-desc">Job Description</label>
+                    <textarea id="job-desc" rows="5"
+                        placeholder="Paste the job requirements and responsibilities here..."></textarea>
+                </div>
+                <button class="btn btn-primary" id="btn-save-job">Save Job Description</button>
+                <div id="job-status" class="status-msg hidden"></div>
+            </section>
+
+            <!-- Step 2: Resume Upload -->
+            <section class="card disabled" id="resume-section">
+                <div class="section-header">
+                    <h2>2. Upload Candidates</h2>
+                    <span class="badge" id="current-job-badge">No Job Selected</span>
+                </div>
+                <!-- Candidate name and email are now automatically extracted during bulk upload -->
+                <p class="section-desc" style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.875rem;">
+                    Upload multiple resumes at once. Candidate names will be automatically extracted from the filenames.
+                </p>
+                <div class="file-drop-area" id="file-drop-area">
+                    <input type="file" id="resume-file" accept=".pdf" class="file-input" multiple="multiple">
+                    <span class="file-msg">Drag & Drop PDFs or Click to Browse</span>
+                </div>
+                <button class="btn btn-primary" id="btn-upload-resume" disabled>Upload & Score Resumes</button>
+                <div id="resume-status" class="status-msg hidden"></div>
+
+                <!-- Progress Tracking -->
+                <div class="progress-container hidden" id="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-stats" id="progress-stats">
+                        <span id="progress-text">Processing 0/0...</span>
+                        <span id="progress-current" class="muted-text"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Ranked Results -->
+            <section class="card disabled width-full" id="results-section">
+                <div class="section-header">
+                    <h2>3. Ranked Candidates</h2>
+                    <button class="btn btn-secondary btn-sm" id="btn-refresh-candidates">Refresh List</button>
+                </div>
+                <div class="candidates-container" id="candidates-list">
+                    <div class="empty-state">No candidates uploaded yet.</div>
+                </div>
+            </section>
+        </main>
+
+        <main class="main-content width-full hidden" id="seeker-view" style="display: none;">
+            <!-- Seekers: Improve Resume Inputs -->
+            <section class="card width-full">
+                <h2>Improve Your Resume</h2>
+                <div class="form-group">
+                    <label for="improve-job-desc">Target Job Description</label>
+                    <textarea id="improve-job-desc" rows="4"
+                        placeholder="Paste the job description you are targeting..."></textarea>
+                </div>
+
+                <div class="file-drop-area" id="improve-file-drop-area" style="margin-bottom: 1rem;">
+                    <input type="file" id="improve-resume-file" accept=".pdf" class="file-input">
+                    <span class="file-msg" id="improve-file-msg">Drag & Drop Your Resume PDF</span>
+                </div>
+
+                <button class="btn btn-primary" id="btn-improve-resume" disabled style="max-width: 300px;">Generate
+                    Improvement Plan</button>
+                <div id="improve-status" class="status-msg hidden" style="max-width: 300px;"></div>
+
+                <!-- Loading indicator -->
+                <div class="loading hidden" id="improve-loader" style="justify-content: flex-start;">
+                    <div class="spinner"></div>
+                    <span>AI is formulating suggestions... this may take up to 15 seconds.</span>
+                </div>
+            </section>
+
+            <!-- Seekers: Improvement Results -->
+            <section class="width-full improvement-results hidden" id="improvement-results">
+                <div class="section-header">
+                    <h2 style="font-size: 1.5rem; margin-bottom: 0;">Your Improvement Plan</h2>
+                    <button class="btn btn-primary btn-sm" id="btn-export-plan">Export Plan &copy;</button>
+                </div>
+
+                <div class="ats-flaws-container">
+                    <div class="ats-score-box">
+                        <h3>ATS Match Score</h3>
+                        <div class="score-circle" id="ats-score-display">0%</div>
+                    </div>
+                    <div class="general-flaws-box">
+                        <h3>General Flaws & Feedback</h3>
+                        <ul class="general-flaws-list" id="general-flaws-list">
+                            <!-- Injected by JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="plan-grid">
+                    <!-- Line Fixes -->
+                    <div class="plan-card">
+                        <div class="plan-card-header line-fixes-hdr">
+                            <h3>Line Fixes</h3>
+                        </div>
+                        <div class="plan-card-body" id="line-fixes-container">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Missing Skills -->
+                    <div class="plan-card">
+                        <div class="plan-card-header missing-skills-hdr">
+                            <h3>Add These Skills</h3>
+                        </div>
+                        <div class="plan-card-body" id="missing-skills-container">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Summary Rewrite -->
+                    <div class="plan-card">
+                        <div class="plan-card-header summary-rewrite-hdr">
+                            <h3>Summary Rewrite</h3>
+                        </div>
+                        <div class="plan-card-body">
+                            <div class="proposed-summary" id="proposed-summary">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
